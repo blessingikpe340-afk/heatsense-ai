@@ -1,8 +1,7 @@
-# Simplify HeatSense AI
+# Welcome and demo readiness
 
-- [x] Replace the app shell with four clear tabs
-- [x] Rebuild Home around three main actions
-- [x] Simplify current and destination heat results
-- [x] Simplify heat safety advice
-- [x] Move secondary features into More tools
-- [x] Test the main flow and mobile navigation
+- [ ] Add a friendly illustrated welcome page with Get started and Log in
+- [ ] Make current-location results wait for confirmed device coordinates
+- [ ] Add clear location permission errors and a manual place alternative
+- [ ] Test welcome, real weather requests, permission denial and mobile layout
+- [ ] Configure login after the user answers the profile-data question

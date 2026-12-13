@@ -16,6 +16,7 @@ import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DestinationRouteImport } from './routes/destination'
 import { Route as ExposureRouteImport } from './routes/exposure'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as HydrationRouteImport } from './routes/hydration'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as MoreRouteImport } from './routes/more'
@@ -56,6 +57,11 @@ const ExposureRoute = ExposureRouteImport.update({
   path: '/exposure',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HydrationRoute = HydrationRouteImport.update({
   id: '/hydration',
   path: '/hydration',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/compare': typeof CompareRoute
   '/destination': typeof DestinationRoute
   '/exposure': typeof ExposureRoute
+  '/home': typeof HomeRoute
   '/hydration': typeof HydrationRoute
   '/insights': typeof InsightsRoute
   '/more': typeof MoreRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/compare': typeof CompareRoute
   '/destination': typeof DestinationRoute
   '/exposure': typeof ExposureRoute
+  '/home': typeof HomeRoute
   '/hydration': typeof HydrationRoute
   '/insights': typeof InsightsRoute
   '/more': typeof MoreRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/compare': typeof CompareRoute
   '/destination': typeof DestinationRoute
   '/exposure': typeof ExposureRoute
+  '/home': typeof HomeRoute
   '/hydration': typeof HydrationRoute
   '/insights': typeof InsightsRoute
   '/more': typeof MoreRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/compare'
     | '/destination'
     | '/exposure'
+    | '/home'
     | '/hydration'
     | '/insights'
     | '/more'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/compare'
     | '/destination'
     | '/exposure'
+    | '/home'
     | '/hydration'
     | '/insights'
     | '/more'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/compare'
     | '/destination'
     | '/exposure'
+    | '/home'
     | '/hydration'
     | '/insights'
     | '/more'
@@ -167,6 +179,7 @@ export interface RootRouteChildren {
   CompareRoute: typeof CompareRoute
   DestinationRoute: typeof DestinationRoute
   ExposureRoute: typeof ExposureRoute
+  HomeRoute: typeof HomeRoute
   HydrationRoute: typeof HydrationRoute
   InsightsRoute: typeof InsightsRoute
   MoreRoute: typeof MoreRoute
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExposureRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hydration': {
       id: '/hydration'
       path: '/hydration'
@@ -263,6 +283,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompareRoute: CompareRoute,
   DestinationRoute: DestinationRoute,
   ExposureRoute: ExposureRoute,
+  HomeRoute: HomeRoute,
   HydrationRoute: HydrationRoute,
   InsightsRoute: InsightsRoute,
   MoreRoute: MoreRoute,

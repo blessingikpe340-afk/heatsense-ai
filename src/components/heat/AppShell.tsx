@@ -1,11 +1,11 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Home, MapPin, HeartHandshake, LayoutGrid } from "lucide-react";
 import { toast } from "sonner";
 import { useActiveSession, useExposurePrefs, useHydrationPrefs, useWaterLogs, elapsedMs, notify } from "@/lib/trackers";
 
 const NAV = [
-  { to: "/", label: "Home", icon: Home },
+  { to: "/home", label: "Home", icon: Home },
   { to: "/destination", label: "Destination", icon: MapPin },
   { to: "/assistant", label: "Advice", icon: HeartHandshake },
   { to: "/more", label: "More tools", icon: LayoutGrid },
@@ -13,7 +13,7 @@ const NAV = [
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="HeatSense AI home">
+    <Link to="/home" className="flex items-center gap-2.5" aria-label="HeatSense AI home">
       <img src="/favicon.svg" alt="" className="h-8 w-8" />
       <span className="font-display text-xl font-semibold tracking-tight">HeatSense AI</span>
     </Link>
@@ -54,6 +54,8 @@ function Reminders() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  if (pathname === "/") return <div className="min-h-screen bg-background font-sans text-foreground">{children}</div>;
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <Reminders />
@@ -74,7 +76,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               to={to}
               className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1 px-1 text-xs font-semibold text-muted-foreground"
               activeProps={{ className: "text-primary" }}
-              activeOptions={{ exact: to === "/" }}
+              activeOptions={{ exact: to === "/home" }}
             >
               <Icon className="h-5 w-5" aria-hidden />
               {label}

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+- Keep the public welcome page at `/` and the three-action heat home at `/home`; omit bottom navigation on the welcome page to preserve a focused first-time experience.
+- Resolve current-location checks through `src/lib/location.ts` and fetch results only after confirmed coordinates or an explicit manual selection; never silently substitute the default city for GPS.
+- Keep generated welcome artwork as a CDN asset pointer in `src/assets` rather than committing media bytes.
