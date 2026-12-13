@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
   return (
     <div className="mb-6">
-      {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{eyebrow}</p>}
-      <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-      {children && <div className="mt-2 max-w-2xl text-muted-foreground">{children}</div>}
+      {eyebrow && <p className="text-sm font-semibold text-primary">{eyebrow}</p>}
+      <h1 className="mt-1 font-display text-4xl font-semibold leading-tight tracking-tight">{title}</h1>
+      {children && <div className="mt-3 max-w-2xl text-lg leading-relaxed text-muted-foreground">{children}</div>}
     </div>
   );
 }
@@ -59,6 +59,59 @@ export function RiskCard({ risk }: { risk: RiskResult | null }) {
   );
 }
 
+const SIMPLE_RISK: Record<RiskLevel, { explanation: string; nextStep: string }> = {
+  lower: {
+    explanation: "It is relatively mild, but direct sun can still feel hot.",
+    nextStep: "Carry water and take a break if you are outside for a long time.",
+  },
+  caution: {
+    explanation: "It is warm enough for outdoor activity to become tiring.",
+    nextStep: "Drink water regularly and plan short breaks in the shade.",
+  },
+  elevated: {
+    explanation: "It is hot. Your body may find it harder to cool down.",
+    nextStep: "Avoid heavy activity around midday and take regular shade breaks.",
+  },
+  high: {
+    explanation: "It is very hot and could be unsafe for strenuous outdoor activity.",
+    nextStep: "Move somewhere cool, drink water and avoid heavy activity if you can.",
+  },
+  "very-high": {
+    explanation: "Conditions are extreme and could quickly become dangerous.",
+    nextStep: "Stay somewhere cool and avoid outdoor activity where possible.",
+  },
+};
+
+export function SimpleHeatResult({ weather, risk, hour, label = "Heat right now" }: { weather: Weather; risk: RiskResult | null; hour?: HourPoint; label?: string }) {
+  const temperature = hour ? hour.temperature : weather.current.temperature;
+  const apparent = hour ? hour.apparent : weather.current.apparent;
+  return (
+    <Panel className="p-5">
+      <p className="text-sm font-semibold text-muted-foreground">{label}</p>
+      <div className="mt-2 flex items-end gap-3">
+        <span className="font-display text-6xl font-semibold leading-none">{fmt(temperature, "°")}</span>
+        <span className="pb-1 text-base text-muted-foreground">Feels like {fmt(apparent, "°C")}</span>
+      </div>
+      {risk ? (
+        <div className="mt-6 border-t border-border pt-5">
+          <div className="flex items-center gap-3">
+            <RiskBadge level={risk.level} />
+            <span className="text-sm text-muted-foreground">heat status</span>
+          </div>
+          <p className="mt-4 text-lg leading-relaxed">{SIMPLE_RISK[risk.level].explanation}</p>
+          <div className="mt-4 rounded-xl bg-accent p-4">
+            <p className="text-sm font-bold uppercase tracking-wide text-accent-foreground">What to do</p>
+            <p className="mt-1 text-base font-semibold leading-relaxed text-accent-foreground">{SIMPLE_RISK[risk.level].nextStep}</p>
+          </div>
+        </div>
+      ) : (
+        <p className="mt-4 text-base text-muted-foreground">There is not enough weather information to give a heat status.</p>
+      )}
+      <SourceLine w={weather} />
+    </Panel>
+  );
+}
+
 export function Stat({ icon: Icon, label, value }: { icon: typeof Thermometer; label: string; value: string }) {
   return (
     <div className="rounded-xl bg-muted px-3 py-3">
@@ -82,9 +135,9 @@ export function CurrentConditions({ w }: { w: Weather }) {
 
 export function SourceLine({ w }: { w: Weather }) {
   return (
-    <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
+    <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
       <Radio className="h-3.5 w-3.5 text-risk-lower" aria-hidden />
-      Live forecast data from {w.source} · model reading for {w.current.time.replace("T", " ")} ({w.timezone}) · fetched {new Date(w.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+      Live weather forecast from {w.source} · updated {new Date(w.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
     </p>
   );
 }
@@ -123,13 +176,11 @@ export function ErrorNote({ message, onRetry }: { message: string; onRetry?: () 
   );
 }
 
-export function LoadingBlock({ label = "Fetching live weather…" }: { label?: string }) {
+export function LoadingBlock({ label = "Getting the latest weather…" }: { label?: string }) {
   return (
     <div className="space-y-3" aria-live="polite">
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {[0, 1, 2, 3].map((i) => <div key={i} className="h-16 animate-pulse rounded-xl bg-muted" />)}
-      </div>
+      <p className="text-base text-muted-foreground">{label}</p>
+      <div className="h-40 animate-pulse rounded-2xl bg-muted" />
     </div>
   );
 }
