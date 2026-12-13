@@ -18,6 +18,7 @@ import { Route as DestinationRouteImport } from './routes/destination'
 import { Route as ExposureRouteImport } from './routes/exposure'
 import { Route as HydrationRouteImport } from './routes/hydration'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as MoreRouteImport } from './routes/more'
 import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const InsightsRoute = InsightsRouteImport.update({
   path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MoreRoute = MoreRouteImport.update({
+  id: '/more',
+  path: '/more',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/exposure': typeof ExposureRoute
   '/hydration': typeof HydrationRoute
   '/insights': typeof InsightsRoute
+  '/more': typeof MoreRoute
   '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/exposure': typeof ExposureRoute
   '/hydration': typeof HydrationRoute
   '/insights': typeof InsightsRoute
+  '/more': typeof MoreRoute
   '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/exposure': typeof ExposureRoute
   '/hydration': typeof HydrationRoute
   '/insights': typeof InsightsRoute
+  '/more': typeof MoreRoute
   '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/exposure'
     | '/hydration'
     | '/insights'
+    | '/more'
     | '/settings'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/exposure'
     | '/hydration'
     | '/insights'
+    | '/more'
     | '/settings'
   id:
     | '__root__'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/exposure'
     | '/hydration'
     | '/insights'
+    | '/more'
     | '/settings'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   ExposureRoute: typeof ExposureRoute
   HydrationRoute: typeof HydrationRoute
   InsightsRoute: typeof InsightsRoute
+  MoreRoute: typeof MoreRoute
   SettingsRoute: typeof SettingsRoute
 }
 
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/more': {
+      id: '/more'
+      path: '/more'
+      fullPath: '/more'
+      preLoaderRoute: typeof MoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExposureRoute: ExposureRoute,
   HydrationRoute: HydrationRoute,
   InsightsRoute: InsightsRoute,
+  MoreRoute: MoreRoute,
   SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
