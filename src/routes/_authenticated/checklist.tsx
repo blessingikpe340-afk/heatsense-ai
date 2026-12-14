@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useLocal } from "@/lib/storage";
 import { PageHeader, Panel } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/checklist")({
+export const Route = createFileRoute("/_authenticated/checklist")({
   head: () => ({
     meta: [
       { title: "Preparation Checklist — HeatSense AI" },

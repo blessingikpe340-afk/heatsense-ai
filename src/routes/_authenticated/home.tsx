@@ -10,7 +10,7 @@ import { weatherQuery, hoursAround } from "@/lib/weather";
 import { assessRisk } from "@/lib/risk";
 import { ErrorNote, LoadingBlock, SimpleHeatResult } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/home")({
+export const Route = createFileRoute("/_authenticated/home")({
   head: () => ({
     meta: [
       { title: "HeatSense AI — Simple Heat Checks and Safety Advice" },
@@ -103,7 +103,11 @@ function Home() {
           {checkedPlace && w.isPending && <LoadingBlock label="Getting the latest weather…" />}
           {checkedPlace && w.isError && <ErrorNote message="We could not get the latest weather." onRetry={() => w.refetch()} />}
           {checkedPlace && !w.isError && w.data && <SimpleHeatResult weather={w.data} risk={risk} />}
-          {checkedPlace?.source === "gps" && <p className="text-sm text-muted-foreground">Device location confirmed · {checkedPlace.latitude.toFixed(3)}, {checkedPlace.longitude.toFixed(3)}</p>}
+          {checkedPlace?.source === "gps" && <div className="rounded-2xl bg-muted p-4 text-sm leading-relaxed">
+            <p className="font-semibold">Your GPS location is confirmed</p>
+            <p>Latitude {checkedPlace.latitude.toFixed(5)} · Longitude {checkedPlace.longitude.toFixed(5)}</p>
+            <a href={`https://www.google.com/maps?q=${checkedPlace.latitude},${checkedPlace.longitude}`} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center font-bold text-primary underline">See my location on a map</a>
+          </div>}
           <p className="text-sm leading-relaxed text-muted-foreground">This is a weather forecast for the general area, not a sensor at your exact spot.</p>
         </section>
       )}

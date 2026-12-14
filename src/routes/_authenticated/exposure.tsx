@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { useActiveSession, useExposurePrefs, useSessionHistory, elapsedMs, formatDuration } from "@/lib/trackers";
 import { PageHeader, Panel } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/exposure")({
+export const Route = createFileRoute("/_authenticated/exposure")({
   head: () => ({
     meta: [
       { title: "Outdoor Exposure Timer — HeatSense AI" },

@@ -7,7 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { useHydrationPrefs, useWaterLogs, isToday } from "@/lib/trackers";
 import { PageHeader, Panel } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/hydration")({
+export const Route = createFileRoute("/_authenticated/hydration")({
   head: () => ({
     meta: [
       { title: "Hydration Log — HeatSense AI" },

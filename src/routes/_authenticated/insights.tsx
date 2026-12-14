@@ -5,7 +5,7 @@ import { weatherQuery, hoursAround } from "@/lib/weather";
 import { assessRisk, RISK_META, type RiskLevel } from "@/lib/risk";
 import { CurrentConditions, ErrorNote, LoadingBlock, PageHeader, Panel, RiskCard, SourceLine } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/insights")({
+export const Route = createFileRoute("/_authenticated/insights")({
   head: () => ({
     meta: [
       { title: "Heat Insights — HeatSense AI" },

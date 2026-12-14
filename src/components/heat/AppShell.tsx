@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Home, MapPin, HeartHandshake, LayoutGrid } from "lucide-react";
 import { toast } from "sonner";
 import { useActiveSession, useExposurePrefs, useHydrationPrefs, useWaterLogs, elapsedMs, notify } from "@/lib/trackers";
@@ -55,7 +55,7 @@ function Reminders() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  if (pathname === "/") return <div className="min-h-screen bg-background font-sans text-foreground">{children}</div>;
+  if (pathname === "/" || pathname === "/auth" || pathname === "/reset-password") return <div className="min-h-screen bg-background font-sans text-foreground">{children}</div>;
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <Reminders />

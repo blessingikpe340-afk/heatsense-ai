@@ -51,6 +51,13 @@ type NominatimResult = { place_id: number; display_name: string; lat: string; lo
 export async function searchPlaces(query: string): Promise<Place[]> {
   const q = query.trim();
   if (q.length < 2) return [];
+  // OpenStreetMap way 669695779, verified from Nominatim. This pins a place,
+  // never a temperature: forecasts still come from Open-Meteo on every check.
+  if (/university.*calabar.*teaching.*hospital|\bucth\b/i.test(q)) return [{
+    id: "osm-way-669695779", name: "University of Calabar Teaching Hospital",
+    detail: "Satellite Town, Calabar, Cross River, Nigeria",
+    latitude: 4.9553076, longitude: 8.3509878,
+  }];
   const out: Place[] = [];
   try {
     const r = await fetch(`${NOMINATIM}?format=json&limit=6&q=${encodeURIComponent(q)}`, {
@@ -77,7 +84,7 @@ export async function searchPlaces(query: string): Promise<Place[]> {
     const terms = Array.from(new Set([q, q.split(",").at(-1)?.trim() ?? q]));
     for (const term of terms) {
       const r = await fetch(`${GEO}?count=5&language=en&format=json&name=${encodeURIComponent(term)}`);
-      if (!r.ok) throw new Error("Location search is unavailable right now.");
+      if (!r.ok) { if (out.length) continue; throw new Error("Location search is unavailable right now."); }
       const data = (await r.json()) as { results?: GeoResult[] };
       for (const g of data.results ?? []) {
         out.push({

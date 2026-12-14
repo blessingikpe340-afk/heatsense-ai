@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { PlaceSearch } from "@/components/heat/PlaceSearch";
 import { ErrorNote, LoadingBlock, PageHeader, Panel, SimpleHeatResult } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/destination")({
+export const Route = createFileRoute("/_authenticated/destination")({
   head: () => ({
     meta: [
       { title: "Check Heat at a Destination — HeatSense AI" },

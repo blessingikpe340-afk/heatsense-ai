@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import welcomeImage from "@/assets/heatsense-welcome.asset.json";
 
@@ -16,7 +15,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Welcome() {
-  const [loginNote, setLoginNote] = useState(false);
   return (
     <main className="mx-auto flex min-h-svh w-full max-w-xl flex-col px-6 pb-8 pt-6 sm:pt-10">
       <div className="flex items-center justify-center gap-2.5">
@@ -32,10 +30,9 @@ function Welcome() {
         <p className="mx-auto mt-4 max-w-sm text-base leading-relaxed text-muted-foreground">Check the heat around you or where you’re going, and know what to do to protect yourself.</p>
       </section>
       <div className="mt-7 space-y-3">
-        <Link to="/home" className="flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-primary px-5 py-4 text-lg font-bold text-primary-foreground hover:opacity-95">Get started <ArrowRight className="h-5 w-5" aria-hidden /></Link>
-        <button onClick={() => setLoginNote(true)} className="min-h-14 w-full rounded-2xl border-2 border-border bg-card px-5 py-3 text-lg font-semibold hover:bg-muted">Log in</button>
-        {loginNote && <div role="status" className="rounded-2xl bg-muted p-4 text-center text-sm leading-relaxed">Account login is not available yet. You can use all heat checks without an account — choose Get started.</div>}
-        <p className="text-center text-sm text-muted-foreground">No account needed to get started.</p>
+        <Link to="/auth" search={{ mode: "signup" }} className="flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-primary px-5 py-4 text-lg font-bold text-primary-foreground hover:opacity-95">Get started <ArrowRight className="h-5 w-5" aria-hidden /></Link>
+        <Link to="/auth" className="flex min-h-14 w-full items-center justify-center rounded-2xl border-2 border-border bg-card px-5 py-3 text-lg font-semibold hover:bg-muted">Log in</Link>
+        <p className="text-center text-sm text-muted-foreground">A verified account helps keep your access secure.</p>
       </div>
       <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">Know the Heat. Understand the Risk. Protect Yourself.</p>
     </main>

@@ -7,7 +7,7 @@ import { assessRisk } from "@/lib/risk";
 import { PlaceSearch } from "@/components/heat/PlaceSearch";
 import { PageHeader, Panel, RiskBadge } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/compare")({
+export const Route = createFileRoute("/_authenticated/compare")({
   head: () => ({
     meta: [
       { title: "Heat Map & Location Comparison — HeatSense AI" },

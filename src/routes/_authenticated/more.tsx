@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ListChecks, Droplets, Timer, Map, Gauge, SlidersHorizontal, Info, ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/more")({
+export const Route = createFileRoute("/_authenticated/more")({
   head: () => ({
     meta: [
       { title: "More Tools — HeatSense AI" },

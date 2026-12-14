@@ -5,7 +5,7 @@ import { useThresholds } from "@/lib/app-state";
 import { DEFAULT_THRESHOLDS, RISK_META, type Thresholds } from "@/lib/risk";
 import { PageHeader, Panel } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/settings")({
+export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
       { title: "Screening Thresholds — HeatSense AI" },

@@ -174,3 +174,19 @@
 }
 
 @source inline("bg-risk-lower bg-risk-caution bg-risk-elevated bg-risk-high bg-risk-very-high text-risk-lower text-risk-caution text-risk-elevated text-risk-high text-risk-very-high border-risk-lower border-risk-caution border-risk-elevated border-risk-high border-risk-very-high");
+
+:root {
+  --google-background: oklch(1 0 0);
+  --google-foreground: oklch(0.239 0 0);
+  --google-border: oklch(0.568 0.004 155);
+}
+.dark {
+  --google-background: oklch(0.187 0.003 286);
+  --google-foreground: oklch(0.915 0.002 286);
+  --google-border: oklch(0.655 0.005 155);
+}
+.google-signin {
+  background: var(--google-background);
+  color: var(--google-foreground);
+  border-color: var(--google-border);
+}
