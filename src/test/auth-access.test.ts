@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
+import { AuthSessionMissingError } from "@supabase/supabase-js";
 import { Route } from "@/routes/_authenticated/route";
 import { supabase } from "@/integrations/supabase/client";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getUser: vi.fn() } } }));
 describe("verified access", () => {
   it("rejects a signed-out visitor", async () => {
-    vi.mocked(supabase.auth.getUser).mockResolvedValue({ data: { user: null }, error: null } as Awaited<ReturnType<typeof supabase.auth.getUser>>);
+    vi.mocked(supabase.auth.getUser).mockResolvedValue({ data: { user: null }, error: new AuthSessionMissingError() });
     await expect((Route.options.beforeLoad as () => Promise<unknown>)()).rejects.toMatchObject({ options: { to: "/auth" } });
   });
   it("rejects an account without confirmed email", async () => {
