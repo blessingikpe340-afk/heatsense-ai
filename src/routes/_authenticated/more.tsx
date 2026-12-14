@@ -1,5 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ListChecks, Droplets, Timer, Map, Gauge, SlidersHorizontal, Info, ChevronRight } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/heat/ui";
 
 export const Route = createFileRoute("/_authenticated/more")({
@@ -27,6 +29,15 @@ const TOOLS = [
 ] as const;
 
 function MoreTools() {
+  const { user } = Route.useRouteContext();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    await navigate({ to: "/auth", replace: true });
+  }
   return (
     <div className="space-y-6">
       <PageHeader title="More tools">Extra ways to prepare and keep track. These are optional.</PageHeader>
@@ -46,6 +57,11 @@ function MoreTools() {
           ))}
         </ul>
       </nav>
+      <section className="rounded-2xl border border-border bg-card p-4">
+        <p className="text-sm font-bold">Verified account</p>
+        <p className="mt-1 break-all text-sm text-muted-foreground">{user.email}</p>
+        <button onClick={signOut} className="mt-3 min-h-11 font-semibold text-primary">Log out</button>
+      </section>
       <p className="text-sm leading-relaxed text-muted-foreground">HeatSense gives general safety information. It does not provide medical advice or official weather warnings.</p>
     </div>
   );

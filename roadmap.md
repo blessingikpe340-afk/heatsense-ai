@@ -8,3 +8,5 @@
 
 - [ ] Require verified sign-in for the app screens
 - [ ] Test University of Calabar Teaching Hospital search with real weather
+
+- [ ] Save owner-only personal profiles for verified users

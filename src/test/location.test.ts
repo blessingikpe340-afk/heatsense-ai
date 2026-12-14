@@ -6,7 +6,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("device location checks", () => {
   it("returns only coordinates confirmed by the device and requests a fresh position", async () => {
     vi.stubGlobal("isSecureContext", true);
-    const getCurrentPosition = vi.fn((success) => success({ coords: { latitude: 4.9757, longitude: 8.3417 } }));
+    const getCurrentPosition = vi.fn((success: (position: { coords: { latitude: number; longitude: number } }) => void) => success({ coords: { latitude: 4.9757, longitude: 8.3417 } }));
     vi.stubGlobal("navigator", { geolocation: { getCurrentPosition } });
     await expect(getDeviceLocation()).resolves.toEqual({ latitude: 4.9757, longitude: 8.3417 });
     expect(getCurrentPosition).toHaveBeenCalledWith(expect.any(Function), expect.any(Function), { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });

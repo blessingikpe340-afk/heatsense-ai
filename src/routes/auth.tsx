@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
@@ -7,6 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/auth")({
+  ssr: false,
+  beforeLoad: async () => {
+    const { data } = await supabase.auth.getUser();
+    if (data.user?.email_confirmed_at) throw redirect({ to: "/home" });
+  },
   validateSearch: (s: Record<string, unknown>): { mode?: string } => typeof s["mode"] === "string" ? { mode: s["mode"] } : {},
   head: () => ({ meta: [
     { title: "Log in or Get Started — HeatSense AI" },
