@@ -190,3 +190,17 @@
   color: var(--google-foreground);
   border-color: var(--google-border);
 }
+
+@layer base {
+  :where(button, a, input, select, [role="checkbox"], [role="switch"]):focus-visible {
+    outline: 3px solid var(--foreground);
+    outline-offset: 3px;
+  }
+  button { min-height: 44px; }
+  h3 { line-height: 1.5; }
+}
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-200%); background: var(--background); padding: 12px; }
+.skip-link:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

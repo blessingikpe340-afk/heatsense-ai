@@ -85,13 +85,15 @@ const SIMPLE_RISK: Record<RiskLevel, { explanation: string; nextStep: string }> 
 export function SimpleHeatResult({ weather, risk, hour, label = "Heat right now" }: { weather: Weather; risk: RiskResult | null; hour?: HourPoint; label?: string }) {
   const temperature = hour ? hour.temperature : weather.current.temperature;
   const apparent = hour ? hour.apparent : weather.current.apparent;
+  const humidity = hour ? hour.humidity : weather.current.humidity;
   return (
     <Panel className="p-5">
       <p className="text-sm font-semibold text-muted-foreground">{label}</p>
       <div className="mt-2 flex items-end gap-3">
-        <span className="font-display text-6xl font-semibold leading-none">{fmt(temperature, "°")}</span>
-        <span className="pb-1 text-base text-muted-foreground">Feels like {fmt(apparent, "°C")}</span>
+        <span className="font-display text-6xl font-semibold leading-none">{fmt(temperature, "°C")}</span>
+        <span className="pb-1 text-base text-muted-foreground">Air temperature · Feels like {fmt(apparent, "°C")}</span>
       </div>
+      <p className="mt-3 text-sm text-muted-foreground">Humidity {fmt(humidity, "%")}{hour?.uv != null ? ` · UV index ${fmt(hour.uv, "")}` : ""}</p>
       {risk ? (
         <div className="mt-6 border-t border-border pt-5">
           <div className="flex items-center gap-3">
@@ -107,6 +109,11 @@ export function SimpleHeatResult({ weather, risk, hour, label = "Heat right now"
       ) : (
         <p className="mt-4 text-base text-muted-foreground">There is not enough weather information to give a heat status.</p>
       )}
+      {risk && <details className="mt-4 text-sm leading-relaxed">
+        <summary className="cursor-pointer py-3 font-semibold">Why this heat status?</summary>
+        <ul className="list-disc space-y-2 pl-5">{risk.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>
+      </details>}
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Screening guidance only, not a diagnosis or official warning. Sun, wind, activity, clothing and personal health also affect your risk.</p>
       <SourceLine w={weather} />
     </Panel>
   );
@@ -135,9 +142,9 @@ export function CurrentConditions({ w }: { w: Weather }) {
 
 export function SourceLine({ w }: { w: Weather }) {
   return (
-    <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+    <p className="mt-4 text-xs text-muted-foreground">
       <Radio className="h-3.5 w-3.5 text-risk-lower" aria-hidden />
-      Live weather forecast from {w.source} · updated {new Date(w.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+      Weather model: {w.source} · retrieved {new Date(w.fetchedAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })} · conditions at {w.current.time.replace("T", " ")} ({w.timezone})
     </p>
   );
 }
@@ -170,7 +177,7 @@ export function ErrorNote({ message, onRetry }: { message: string; onRetry?: () 
       <div className="min-w-0">
         <p className="font-medium">{message}</p>
         <p className="mt-1 text-muted-foreground">No live reading is shown rather than guessing. Check your connection and try again.</p>
-        {onRetry && <button onClick={onRetry} className="mt-2 font-semibold text-primary underline-offset-4 hover:underline">Try again</button>}
+        {onRetry && <button onClick={onRetry} className="mt-2 min-h-11 font-semibold text-primary underline-offset-4 hover:underline">Try again</button>}
       </div>
     </div>
   );
@@ -189,7 +196,7 @@ export function EmergencyNote() {
   return (
     <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold text-destructive"><AlertTriangle className="h-4 w-4" aria-hidden /> Suspected heatstroke is an emergency</p>
-      <p className="mt-1 text-foreground/80">Confusion, collapse, seizures or a very high body temperature need urgent help. Call emergency services (in Nigeria, 112), move the person somewhere cool and start rapid cooling with water and fanning while help is arranged.</p>
+      <p className="mt-1 text-foreground/80">Confusion, collapse, seizures or a very high body temperature need urgent help. Call emergency services (in Nigeria, 112), move the person somewhere cool and start rapid cooling with water and fanning while help is arranged. Do not give drinks to someone who is confused or unconscious.</p>
     </div>
   );
 }

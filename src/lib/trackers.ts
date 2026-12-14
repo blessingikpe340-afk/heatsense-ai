@@ -25,7 +25,7 @@ export const useHydrationPrefs = () =>
   useLocal<HydrationPrefs>("hydration-prefs", { remindersOn: false, intervalMinutes: 60, lastReminderAt: 0 });
 
 export function elapsedMs(s: ExposureSession, now: number) {
-  return s.accumulated + (s.runningSince ? now - s.runningSince : 0);
+  return Math.max(0, s.accumulated) + (s.runningSince !== null ? Math.max(0, now - s.runningSince) : 0);
 }
 
 export function formatDuration(ms: number) {

@@ -7,7 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { useHydrationPrefs, useWaterLogs, isToday } from "@/lib/trackers";
 import { PageHeader, Panel } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/_authenticated/hydration")({
+export const Route = createFileRoute("/hydration")({
   head: () => ({
     meta: [
       { title: "Hydration Log — HeatSense AI" },
@@ -33,7 +33,7 @@ function Hydration() {
   const older = logs.filter((l) => !isToday(l.at)).sort((a, b) => b.at - a.at).slice(0, 20);
 
   const add = (amount: number) => {
-    if (!(amount > 0 && amount <= 5000)) return;
+    if (!(Number.isFinite(amount) && amount > 0 && amount <= 5000)) return;
     const [h, m] = (time || nowTime()).split(":").map(Number);
     const d = new Date(); d.setHours(h ?? 0, m ?? 0, 0, 0);
     setLogs((l) => [...l, { id: `${Date.now()}`, ml: Math.round(amount), at: d.getTime() }]);
@@ -58,11 +58,11 @@ function Hydration() {
         <p className="mt-2 text-xs text-muted-foreground">Leave time empty to use the current time.</p>
       </Panel>
       <Panel>
-        <h3 className="mb-3 font-semibold">Today</h3>
+        <h2 className="mb-3 font-semibold">Today</h2>
         {today.length === 0 ? <p className="text-sm text-muted-foreground">Nothing logged yet today.</p> : <LogList items={today} onDelete={(id) => setLogs((l) => l.filter((x) => x.id !== id))} />}
       </Panel>
       <Panel>
-        <h3 className="font-semibold">Reminders</h3>
+        <h2 className="font-semibold">Reminders</h2>
         <div className="mt-3 flex items-center justify-between gap-3">
           <label htmlFor="hyd-rem" className="text-sm">Remind me to drink</label>
           <Switch id="hyd-rem" checked={prefs.remindersOn} onCheckedChange={(v) => setPrefs({ ...prefs, remindersOn: v, lastReminderAt: Date.now() })} />
@@ -74,7 +74,7 @@ function Hydration() {
         </div>
         <p className="mt-3 text-xs text-muted-foreground">Reminders only appear while HeatSense is open. The app can't detect drinking automatically.</p>
       </Panel>
-      {older.length > 0 && <Panel><h3 className="mb-3 font-semibold">Earlier</h3><LogList items={older} withDate onDelete={(id) => setLogs((l) => l.filter((x) => x.id !== id))} /></Panel>}
+      {older.length > 0 && <Panel><h2 className="mb-3 font-semibold">Earlier</h2><LogList items={older} withDate onDelete={(id) => setLogs((l) => l.filter((x) => x.id !== id))} /></Panel>}
     </div>
   );
 }
@@ -85,7 +85,7 @@ function LogList({ items, onDelete, withDate }: { items: { id: string; ml: numbe
       {items.map((l) => (
         <li key={l.id} className="flex items-center justify-between py-2">
           <span><span className="font-medium">{l.ml} ml</span> <span className="text-muted-foreground">· {new Date(l.at).toLocaleString([], withDate ? { dateStyle: "medium", timeStyle: "short" } : { timeStyle: "short" })}</span></span>
-          <button onClick={() => onDelete(l.id)} className="rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-destructive" aria-label={`Delete ${l.ml} ml entry`}><Trash2 className="h-4 w-4" /></button>
+          <button onClick={() => onDelete(l.id)} className="min-h-11 min-w-11 rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-destructive" aria-label={`Delete ${l.ml} ml entry`}><Trash2 className="h-4 w-4" /></button>
         </li>
       ))}
     </ul>

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader, Panel } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/_authenticated/about")({
+export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About & Limitations — HeatSense AI" },

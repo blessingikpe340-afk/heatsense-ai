@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { useActiveSession, useExposurePrefs, useSessionHistory, elapsedMs, formatDuration } from "@/lib/trackers";
 import { PageHeader, Panel } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/_authenticated/exposure")({
+export const Route = createFileRoute("/exposure")({
   head: () => ({
     meta: [
       { title: "Outdoor Exposure Timer — HeatSense AI" },
@@ -58,7 +58,7 @@ function Exposure() {
         )}
       </Panel>
       <Panel>
-        <h3 className="font-semibold">Break reminders</h3>
+        <h2 className="font-semibold">Break reminders</h2>
         <div className="mt-3 flex items-center justify-between gap-3">
           <label htmlFor="exp-rem" className="text-sm">Remind me while a session is running</label>
           <Switch id="exp-rem" checked={prefs.remindersOn} onCheckedChange={(v) => setPrefs({ ...prefs, remindersOn: v })} />
@@ -71,7 +71,7 @@ function Exposure() {
         <p className="mt-3 text-xs text-muted-foreground">Reminders appear while HeatSense is open in your browser. <button onClick={askNotify} className="font-semibold text-primary hover:underline">Allow system notifications</button></p>
       </Panel>
       <Panel>
-        <h3 className="mb-3 font-semibold">Past sessions</h3>
+        <h2 className="mb-3 font-semibold">Past sessions</h2>
         {history.length === 0 ? <p className="text-sm text-muted-foreground">No sessions yet.</p> : (
           <ul className="divide-y divide-border text-sm">
             {history.map((h) => (

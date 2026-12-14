@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useThresholds } from "@/lib/app-state";
-import { DEFAULT_THRESHOLDS, RISK_META, type Thresholds } from "@/lib/risk";
+import { DEFAULT_THRESHOLDS, RISK_META, validThresholds, type Thresholds } from "@/lib/risk";
 import { PageHeader, Panel } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/_authenticated/settings")({
+export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
       { title: "Screening Thresholds — HeatSense AI" },
@@ -28,10 +28,10 @@ const FIELDS: { key: keyof Thresholds; label: string }[] = [
 
 function Settings() {
   const [t, setT] = useThresholds();
-  const valid = t.caution < t.elevated && t.elevated < t.high && t.high < t.veryHigh;
+  const valid = validThresholds(t);
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Settings" title="Screening thresholds">Each band starts at the “feels like” temperature you set. Defaults are adapted from commonly published heat-index bands; they are not clinical thresholds.</PageHeader>
+      <PageHeader eyebrow="Settings" title="Screening thresholds">Each band starts at the “feels like” temperature you set. Defaults are prototype bands inspired by heat-index ranges, not validated clinical thresholds. Invalid bands produce no heat status.</PageHeader>
       <Panel>
         <div className="grid gap-4 sm:grid-cols-2">
           {FIELDS.map((f) => (

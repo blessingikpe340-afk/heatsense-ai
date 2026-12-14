@@ -3,13 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useRecentPlaces, useThresholds, addRecent } from "@/lib/app-state";
 import { useLocal } from "@/lib/storage";
-import { weatherQuery, hoursAround, type Place } from "@/lib/weather";
+import { weatherQuery, forecastHour, type Place } from "@/lib/weather";
 import { assessRisk } from "@/lib/risk";
 import { Input } from "@/components/ui/input";
 import { PlaceSearch } from "@/components/heat/PlaceSearch";
 import { ErrorNote, LoadingBlock, PageHeader, Panel, SimpleHeatResult } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/_authenticated/destination")({
+export const Route = createFileRoute("/destination")({
   head: () => ({
     meta: [
       { title: "Check Heat at a Destination — HeatSense AI" },
@@ -62,9 +62,9 @@ function DestinationResult({ place, arrival, setArrival }: { place: Place; arriv
   const data = w.data;
   const today = data.current.time.slice(0, 10);
   const target = arrival ? `${today}T${arrival}` : data.current.time;
-  const hours = hoursAround(data.hourly, target, 8);
-  const at = arrival ? hours.find((h) => h.time.slice(0, 13) === target.slice(0, 13)) : undefined;
-  const risk = at ? assessRisk({ temperature: at.temperature, apparent: at.apparent, humidity: at.humidity, uv: at.uv }, t) : assessRisk({ ...data.current, uv: hours[0]?.uv ?? null }, t);
+  const at = arrival ? forecastHour(data.hourly, target) : undefined;
+  const currentHour = forecastHour(data.hourly, data.current.time);
+  const risk = at ? assessRisk({ temperature: at.temperature, apparent: at.apparent, humidity: at.humidity, uv: at.uv }, t) : assessRisk({ ...data.current, uv: currentHour?.uv ?? null }, t);
 
   return (
     <section className="space-y-4" aria-live="polite">
@@ -74,10 +74,11 @@ function DestinationResult({ place, arrival, setArrival }: { place: Place; arriv
       </div>
       <label className="block rounded-2xl bg-muted p-4 text-base font-semibold">
         When will you arrive? <span className="font-normal text-muted-foreground">(optional)</span>
+        <p className="mt-1 text-sm font-normal text-muted-foreground">Today, {today}, in {data.timezone}. Hourly forecast uses the hour containing your arrival time.</p>
         <Input type="time" value={arrival} onChange={(e) => setArrival(e.target.value)} className="mt-2 h-12 w-full rounded-xl bg-background text-base" />
       </label>
-      {arrival && !at && <p className="text-sm text-muted-foreground">That time is not in the latest forecast, so the current heat is shown instead.</p>}
-      <SimpleHeatResult weather={data} risk={risk} {...(at ? { hour: at } : {})} label={at ? `Expected around ${at.time.slice(11, 16)}` : "Heat there right now"} />
+      {arrival && !at && <p className="text-sm text-muted-foreground">No forecast is available for that arrival time. Choose another time or clear it to see current conditions.</p>}
+      {(!arrival || at) && <SimpleHeatResult weather={data} risk={risk} {...(at ? { hour: at } : {})} label={at ? `Expected around ${at.time.slice(11, 16)}` : "Heat there right now"} />}
       <p className="text-sm leading-relaxed text-muted-foreground">This is a forecast for the general area, not the exact building.</p>
     </section>
   );

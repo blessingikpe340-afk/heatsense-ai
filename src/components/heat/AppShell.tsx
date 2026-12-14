@@ -66,7 +66,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-xl px-5 pb-32 pt-7 sm:px-6">{children}</main>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <main id="main-content" className="mx-auto w-full max-w-xl px-5 pb-32 pt-7 sm:px-6">{children}</main>
 
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur" aria-label="Main navigation">
         <div className="mx-auto grid max-w-xl grid-cols-4">

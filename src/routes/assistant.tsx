@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { FAQ, answerQuestion } from "@/lib/faq";
 import { EmergencyNote, PageHeader, Panel } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/_authenticated/assistant")({
+export const Route = createFileRoute("/assistant")({
   head: () => ({
     meta: [
       { title: "Heat Safety Advice — HeatSense AI" },

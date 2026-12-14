@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ListChecks, Droplets, Timer, Map, Gauge, SlidersHorizontal, Info, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/_authenticated/more")({
+export const Route = createFileRoute("/more")({
   head: () => ({
     meta: [
       { title: "More Tools — HeatSense AI" },
@@ -29,14 +30,19 @@ const TOOLS = [
 ] as const;
 
 function MoreTools() {
-  const { user } = Route.useRouteContext();
+  const [email, setEmail] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    void supabase.auth.getUser().then(({ data }) => { if (active) setEmail(data.user?.email ?? null); });
+    return () => { active = false; };
+  }, []);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   async function signOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    await navigate({ to: "/auth", replace: true });
+    await navigate({ to: "/home", replace: true });
   }
   return (
     <div className="space-y-6">
@@ -58,9 +64,9 @@ function MoreTools() {
         </ul>
       </nav>
       <section className="rounded-2xl border border-border bg-card p-4">
-        <p className="text-sm font-bold">Verified account</p>
-        <p className="mt-1 break-all text-sm text-muted-foreground">{user.email}</p>
-        <button onClick={signOut} className="mt-3 min-h-11 font-semibold text-primary">Log out</button>
+        <p className="text-sm font-bold">{email ? "Optional account" : "Using HeatSense as a guest"}</p>
+        <p className="mt-1 break-all text-sm text-muted-foreground">{email ?? "All core tools are available without signing in. Your logs stay on this device."}</p>
+        {email ? <button onClick={signOut} className="mt-3 min-h-11 font-semibold text-primary">Log out</button> : <Link to="/auth" className="mt-3 inline-flex min-h-11 items-center font-semibold text-primary">Optional sign in</Link>}
       </section>
       <p className="text-sm leading-relaxed text-muted-foreground">HeatSense gives general safety information. It does not provide medical advice or official weather warnings.</p>
     </div>

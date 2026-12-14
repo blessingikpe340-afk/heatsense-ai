@@ -1,7 +1,7 @@
 export type RiskLevel = "lower" | "caution" | "elevated" | "high" | "very-high";
 
 /** Upper bounds (°C, "feels like") for each band; the last band is open-ended.
- * Defaults are adapted from commonly published heat-index bands (approx. 27/32/41/54 °C)
+ * Defaults are prototype screening bands (27/32/41/54 °C), inspired by heat-index ranges but applied to Open-Meteo apparent temperature, not a validated heat index
  * and are user-editable. They are a screening aid, not clinical thresholds. */
 export type Thresholds = { caution: number; elevated: number; high: number; veryHigh: number };
 
@@ -37,6 +37,10 @@ export type RiskResult = {
   reasons: string[];
 };
 
+export function validThresholds(t: Thresholds): boolean {
+  return [t.caution, t.elevated, t.high, t.veryHigh].every(Number.isFinite) && t.caution < t.elevated && t.elevated < t.high && t.high < t.veryHigh;
+}
+
 export function classify(value: number, t: Thresholds): RiskLevel {
   if (value < t.caution) return "lower";
   if (value < t.elevated) return "caution";
@@ -49,7 +53,8 @@ export function assessRisk(
   input: { temperature: number | null; apparent: number | null; humidity: number | null; uv?: number | null; isDay?: boolean },
   t: Thresholds = DEFAULT_THRESHOLDS,
 ): RiskResult | null {
-  const basis = input.apparent !== null ? "apparent" : input.temperature !== null ? "temperature" : null;
+  if (!validThresholds(t)) return null;
+  const basis = input.apparent !== null && Number.isFinite(input.apparent) ? "apparent" : input.temperature !== null && Number.isFinite(input.temperature) ? "temperature" : null;
   if (!basis) return null;
   const value = (basis === "apparent" ? input.apparent : input.temperature) as number;
   const level = classify(value, t);

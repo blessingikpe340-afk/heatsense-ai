@@ -1,3 +1,4 @@
+import { validCoordinates } from "./weather";
 /** Only resolve with coordinates confirmed by this device, never a default place. */
 export function getDeviceLocation(): Promise<{ latitude: number; longitude: number }> {
   return new Promise((resolve, reject) => {
@@ -10,7 +11,10 @@ export function getDeviceLocation(): Promise<{ latitude: number; longitude: numb
       return;
     }
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => resolve({ latitude: coords.latitude, longitude: coords.longitude }),
+      ({ coords }) => {
+        if (!validCoordinates(coords.latitude, coords.longitude)) { reject(new Error("invalid-coordinates")); return; }
+        resolve({ latitude: coords.latitude, longitude: coords.longitude });
+      },
       reject,
       { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 },
     );

@@ -6,11 +6,11 @@ import { getDeviceLocation, locationErrorMessage } from "@/lib/location";
 import { PlaceSearch } from "@/components/heat/PlaceSearch";
 import type { SavedPlace } from "@/lib/app-state";
 import { useHomePlace, useThresholds } from "@/lib/app-state";
-import { weatherQuery, hoursAround } from "@/lib/weather";
+import { weatherQuery, forecastHour } from "@/lib/weather";
 import { assessRisk } from "@/lib/risk";
 import { ErrorNote, LoadingBlock, SimpleHeatResult } from "@/components/heat/ui";
 
-export const Route = createFileRoute("/_authenticated/home")({
+export const Route = createFileRoute("/home")({
   head: () => ({
     meta: [
       { title: "HeatSense AI — Simple Heat Checks and Safety Advice" },
@@ -32,7 +32,7 @@ function Home() {
   const [checkedPlace, setCheckedPlace] = useState<SavedPlace | null>(null);
   const [locationError, setLocationError] = useState("");
   const w = useQuery({ ...weatherQuery(checkedPlace?.latitude ?? place.latitude, checkedPlace?.longitude ?? place.longitude), enabled: checkedPlace !== null });
-  const risk = w.data ? assessRisk({ ...w.data.current, uv: hoursAround(w.data.hourly, w.data.current.time, 1)[0]?.uv ?? null }, t) : null;
+  const risk = w.data ? assessRisk({ ...w.data.current, uv: forecastHour(w.data.hourly, w.data.current.time)?.uv ?? null }, t) : null;
 
   const checkMyHeat = async () => {
     setShowHeat(true);

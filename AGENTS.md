@@ -30,9 +30,12 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App structure
-- Keep `/` as a redirect to public `/auth` and the three-action heat home at `/home`; omit bottom navigation on sign-in screens so first-time users start with clear account access.
+- Keep `/` as a public welcome with Get Started linking to `/home`; all core tools are public so guest access survives refresh.
 - Resolve current-location checks through `src/lib/location.ts` and fetch results only after confirmed coordinates or an explicit manual selection; never silently substitute the default city for GPS.
 - Keep generated welcome artwork as a CDN asset pointer in `src/assets` rather than committing media bytes.
-- Place app screens under `_authenticated` with client-side verified Cloud Auth access; keep welcome, auth and password recovery public because the browser owns sessions.
+- Place core app screens at public top-level routes; preserve the managed `_authenticated` gate only for future private surfaces. Optional account UI must read its own session.
 - Keep auth change subscription in the root; sign-out cancels and clears queries before ending the session to avoid stale private state.
 - Hospital aliases resolve to the verified OpenStreetMap hospital location; never hard-code weather readings for demonstrations.
+
+- Resolve forecast hours by exact destination-local date/hour, never silently substitute current or first-day readings.
+- Keep prepared safety advice deterministic and explicitly disclosed; share the latest fetched conditions through the query cache, not persisted weather.
