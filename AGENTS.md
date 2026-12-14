@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## App structure
-- Keep the public welcome page at `/` and the three-action heat home at `/home`; omit bottom navigation on the welcome page to preserve a focused first-time experience.
+- Keep `/` as a redirect to public `/auth` and the three-action heat home at `/home`; omit bottom navigation on sign-in screens so first-time users start with clear account access.
 - Resolve current-location checks through `src/lib/location.ts` and fetch results only after confirmed coordinates or an explicit manual selection; never silently substitute the default city for GPS.
 - Keep generated welcome artwork as a CDN asset pointer in `src/assets` rather than committing media bytes.
 - Place app screens under `_authenticated` with client-side verified Cloud Auth access; keep welcome, auth and password recovery public because the browser owns sessions.
