@@ -20,6 +20,5 @@ function Welcome() {
     <p className="mt-3 leading-relaxed">Check the heat near you or where you’re going, and find simple safety advice.</p>
     <Link to="/home" className="mt-6 flex min-h-14 items-center justify-center rounded-xl bg-primary text-lg font-bold text-primary-foreground">Get Started</Link>
     <p className="mt-3 text-center text-sm text-muted-foreground">No account or email needed.</p>
-    <Link to="/auth" className="mt-3 flex min-h-11 items-center justify-center font-semibold text-primary">Optional sign in</Link>
   </main>;
 }

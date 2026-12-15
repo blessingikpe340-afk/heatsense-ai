@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AssistantRouteImport } from './routes/assistant'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DestinationRouteImport } from './routes/destination'
@@ -21,7 +20,6 @@ import { Route as HomeRouteImport } from './routes/home'
 import { Route as HydrationRouteImport } from './routes/hydration'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as MoreRouteImport } from './routes/more'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
@@ -37,11 +35,6 @@ const AboutRoute = AboutRouteImport.update({
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChecklistRoute = ChecklistRouteImport.update({
@@ -84,11 +77,6 @@ const MoreRoute = MoreRouteImport.update({
   path: '/more',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -99,7 +87,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
-  '/auth': typeof AuthRoute
   '/checklist': typeof ChecklistRoute
   '/compare': typeof CompareRoute
   '/destination': typeof DestinationRoute
@@ -108,14 +95,12 @@ export interface FileRoutesByFullPath {
   '/hydration': typeof HydrationRoute
   '/insights': typeof InsightsRoute
   '/more': typeof MoreRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
-  '/auth': typeof AuthRoute
   '/checklist': typeof ChecklistRoute
   '/compare': typeof CompareRoute
   '/destination': typeof DestinationRoute
@@ -124,7 +109,6 @@ export interface FileRoutesByTo {
   '/hydration': typeof HydrationRoute
   '/insights': typeof InsightsRoute
   '/more': typeof MoreRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
@@ -132,7 +116,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/assistant': typeof AssistantRoute
-  '/auth': typeof AuthRoute
   '/checklist': typeof ChecklistRoute
   '/compare': typeof CompareRoute
   '/destination': typeof DestinationRoute
@@ -141,7 +124,6 @@ export interface FileRoutesById {
   '/hydration': typeof HydrationRoute
   '/insights': typeof InsightsRoute
   '/more': typeof MoreRoute
-  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
@@ -150,7 +132,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/assistant'
-    | '/auth'
     | '/checklist'
     | '/compare'
     | '/destination'
@@ -159,14 +140,12 @@ export interface FileRouteTypes {
     | '/hydration'
     | '/insights'
     | '/more'
-    | '/reset-password'
     | '/settings'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/assistant'
-    | '/auth'
     | '/checklist'
     | '/compare'
     | '/destination'
@@ -175,14 +154,12 @@ export interface FileRouteTypes {
     | '/hydration'
     | '/insights'
     | '/more'
-    | '/reset-password'
     | '/settings'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/assistant'
-    | '/auth'
     | '/checklist'
     | '/compare'
     | '/destination'
@@ -191,7 +168,6 @@ export interface FileRouteTypes {
     | '/hydration'
     | '/insights'
     | '/more'
-    | '/reset-password'
     | '/settings'
   fileRoutesById: FileRoutesById
 }
@@ -199,7 +175,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AssistantRoute: typeof AssistantRoute
-  AuthRoute: typeof AuthRoute
   ChecklistRoute: typeof ChecklistRoute
   CompareRoute: typeof CompareRoute
   DestinationRoute: typeof DestinationRoute
@@ -208,7 +183,6 @@ export interface RootRouteChildren {
   HydrationRoute: typeof HydrationRoute
   InsightsRoute: typeof InsightsRoute
   MoreRoute: typeof MoreRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
 }
 
@@ -233,13 +207,6 @@ declare module '@tanstack/react-router' {
       path: '/assistant'
       fullPath: '/assistant'
       preLoaderRoute: typeof AssistantRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checklist': {
@@ -298,13 +265,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -319,7 +279,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AssistantRoute: AssistantRoute,
-  AuthRoute: AuthRoute,
   ChecklistRoute: ChecklistRoute,
   CompareRoute: CompareRoute,
   DestinationRoute: DestinationRoute,
@@ -328,7 +287,6 @@ const rootRouteChildren: RootRouteChildren = {
   HydrationRoute: HydrationRoute,
   InsightsRoute: InsightsRoute,
   MoreRoute: MoreRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport

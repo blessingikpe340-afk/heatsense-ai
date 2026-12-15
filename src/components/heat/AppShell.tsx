@@ -55,7 +55,7 @@ function Reminders() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  if (pathname === "/" || pathname === "/auth" || pathname === "/reset-password") return <div className="min-h-screen bg-background font-sans text-foreground">{children}</div>;
+  if (pathname === "/") return <div className="min-h-screen bg-background font-sans text-foreground">{children}</div>;
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <Reminders />

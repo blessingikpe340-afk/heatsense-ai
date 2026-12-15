@@ -33,8 +33,7 @@ use the editor.
 - Keep `/` as a public welcome with Get Started linking to `/home`; all core tools are public so guest access survives refresh.
 - Resolve current-location checks through `src/lib/location.ts` and fetch results only after confirmed coordinates or an explicit manual selection; never silently substitute the default city for GPS.
 - Keep generated welcome artwork as a CDN asset pointer in `src/assets` rather than committing media bytes.
-- Place core app screens at public top-level routes; add an `_authenticated` layout only together with a private child at a named path (an empty one collides with `/`). Optional account UI must read its own session.
-- Keep auth change subscription in the root; sign-out cancels and clears queries before ending the session to avoid stale private state.
+- Place core app screens at public top-level routes; the app has no sign-in, so add none unless the owner asks.
 - Hospital aliases resolve to the verified OpenStreetMap hospital location; never hard-code weather readings for demonstrations.
 
 - Resolve forecast hours by exact destination-local date/hour, never silently substitute current or first-day readings.
