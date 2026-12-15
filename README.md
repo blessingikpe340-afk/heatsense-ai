@@ -100,7 +100,7 @@ The application also uses browser-based geolocation to help users check conditio
 
 AI-assisted tools supported the development of HeatSense AI through interface generation, coding assistance, project refinement, documentation and technical guidance.
 
-However, the project concept, problem identification, feature selection and overall development direction were guided by the project developer.
+However, the project concept, problem identification, feature selection and overall development direction were guided by the project developers.
 
 The Heat-Safety Assistant currently uses prepared question-and-answer materials and matching logic to provide responses to users. It does not currently rely on a live large language model (LLM) to generate answers.
 
