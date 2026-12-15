@@ -106,7 +106,7 @@ The Heat-Safety Assistant currently uses prepared question-and-answer materials 
 
 ## 9. Hackathon Sprint Contributions
 
-sprint period: December 14-15, 2026
+Sprint period: December 14-15, 2026
 
 The following improvements were made to the existing prototype during the official hackathon sprint:
 
