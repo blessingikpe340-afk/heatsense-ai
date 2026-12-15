@@ -83,13 +83,26 @@ Location search uses OpenStreetMap Nominatim and Open-Meteo Geocoding services.
 
 The application also uses browser-based geolocation to help users check conditions around their current location.
 
-## 8. AI and Development Disclosure
+## 8. Tools, Technologies and AI Disclosure
 
-AI-assisted development tools, including Lovable, were used during the development of this project.
+### AI-Assisted Development Tools
+- **Lovable:** AI-assisted application development, interface generation and code development.
+- **ChatGPT:** Project planning, technical guidance, feature refinement, documentation and development support.
 
-HeatSense AI was developed from an existing prototype and improved during the hackathon sprint.
+### Technologies and Integrations
+- **Browser Geolocation API:** Accesses the user's device location with permission.
+- **Open-Meteo Weather API:** Retrieves weather information.
+- **Open-Meteo Geocoding API:** Supports location searches and geographic coordinates.
+- **OpenStreetMap Nominatim:** Supports destination and location searches.
+- **Browser Local Storage:** Stores selected user data locally.
 
-The Heat-Safety Assistant currently uses prepared question-and-answer matching. It should not be interpreted as a fully autonomous or generative AI health assistant.
+### Development and AI Disclosure
+
+AI-assisted tools supported the development of HeatSense AI through interface generation, coding assistance, project refinement, documentation and technical guidance.
+
+However, the project concept, problem identification, feature selection and overall development direction were guided by the project developer.
+
+The Heat-Safety Assistant currently uses prepared question-and-answer materials and matching logic to provide responses to users. It does not currently rely on a live large language model (LLM) to generate answers.
 
 ## 9. Hackathon Sprint Contributions
 
