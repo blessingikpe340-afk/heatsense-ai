@@ -10,28 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ChecklistRouteImport } from './routes/checklist'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as DestinationRouteImport } from './routes/destination'
+import { Route as ExposureRouteImport } from './routes/exposure'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as HydrationRouteImport } from './routes/hydration'
+import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as MoreRouteImport } from './routes/more'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as AuthenticatedAboutRouteImport } from './routes/_authenticated/about'
-import { Route as AuthenticatedAssistantRouteImport } from './routes/_authenticated/assistant'
-import { Route as AuthenticatedChecklistRouteImport } from './routes/_authenticated/checklist'
-import { Route as AuthenticatedCompareRouteImport } from './routes/_authenticated/compare'
-import { Route as AuthenticatedDestinationRouteImport } from './routes/_authenticated/destination'
-import { Route as AuthenticatedExposureRouteImport } from './routes/_authenticated/exposure'
-import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
-import { Route as AuthenticatedHydrationRouteImport } from './routes/_authenticated/hydration'
-import { Route as AuthenticatedInsightsRouteImport } from './routes/_authenticated/insights'
-import { Route as AuthenticatedMoreRouteImport } from './routes/_authenticated/more'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as SettingsRouteImport } from './routes/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -39,126 +44,113 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChecklistRoute = ChecklistRouteImport.update({
+  id: '/checklist',
+  path: '/checklist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DestinationRoute = DestinationRouteImport.update({
+  id: '/destination',
+  path: '/destination',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExposureRoute = ExposureRouteImport.update({
+  id: '/exposure',
+  path: '/exposure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HydrationRoute = HydrationRouteImport.update({
+  id: '/hydration',
+  path: '/hydration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoreRoute = MoreRouteImport.update({
+  id: '/more',
+  path: '/more',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAboutRoute = AuthenticatedAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedAssistantRoute = AuthenticatedAssistantRouteImport.update({
-  id: '/assistant',
-  path: '/assistant',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedChecklistRoute = AuthenticatedChecklistRouteImport.update({
-  id: '/checklist',
-  path: '/checklist',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedCompareRoute = AuthenticatedCompareRouteImport.update({
-  id: '/compare',
-  path: '/compare',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedDestinationRoute =
-  AuthenticatedDestinationRouteImport.update({
-    id: '/destination',
-    path: '/destination',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedExposureRoute = AuthenticatedExposureRouteImport.update({
-  id: '/exposure',
-  path: '/exposure',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
-  id: '/home',
-  path: '/home',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedHydrationRoute = AuthenticatedHydrationRouteImport.update({
-  id: '/hydration',
-  path: '/hydration',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedInsightsRoute = AuthenticatedInsightsRouteImport.update({
-  id: '/insights',
-  path: '/insights',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedMoreRoute = AuthenticatedMoreRouteImport.update({
-  id: '/more',
-  path: '/more',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
+  '/checklist': typeof ChecklistRoute
+  '/compare': typeof CompareRoute
+  '/destination': typeof DestinationRoute
+  '/exposure': typeof ExposureRoute
+  '/home': typeof HomeRoute
+  '/hydration': typeof HydrationRoute
+  '/insights': typeof InsightsRoute
+  '/more': typeof MoreRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/about': typeof AuthenticatedAboutRoute
-  '/assistant': typeof AuthenticatedAssistantRoute
-  '/checklist': typeof AuthenticatedChecklistRoute
-  '/compare': typeof AuthenticatedCompareRoute
-  '/destination': typeof AuthenticatedDestinationRoute
-  '/exposure': typeof AuthenticatedExposureRoute
-  '/home': typeof AuthenticatedHomeRoute
-  '/hydration': typeof AuthenticatedHydrationRoute
-  '/insights': typeof AuthenticatedInsightsRoute
-  '/more': typeof AuthenticatedMoreRoute
-  '/settings': typeof AuthenticatedSettingsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
+  '/checklist': typeof ChecklistRoute
+  '/compare': typeof CompareRoute
+  '/destination': typeof DestinationRoute
+  '/exposure': typeof ExposureRoute
+  '/home': typeof HomeRoute
+  '/hydration': typeof HydrationRoute
+  '/insights': typeof InsightsRoute
+  '/more': typeof MoreRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/about': typeof AuthenticatedAboutRoute
-  '/assistant': typeof AuthenticatedAssistantRoute
-  '/checklist': typeof AuthenticatedChecklistRoute
-  '/compare': typeof AuthenticatedCompareRoute
-  '/destination': typeof AuthenticatedDestinationRoute
-  '/exposure': typeof AuthenticatedExposureRoute
-  '/home': typeof AuthenticatedHomeRoute
-  '/hydration': typeof AuthenticatedHydrationRoute
-  '/insights': typeof AuthenticatedInsightsRoute
-  '/more': typeof AuthenticatedMoreRoute
-  '/settings': typeof AuthenticatedSettingsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
+  '/checklist': typeof ChecklistRoute
+  '/compare': typeof CompareRoute
+  '/destination': typeof DestinationRoute
+  '/exposure': typeof ExposureRoute
+  '/home': typeof HomeRoute
+  '/hydration': typeof HydrationRoute
+  '/insights': typeof InsightsRoute
+  '/more': typeof MoreRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/_authenticated/about': typeof AuthenticatedAboutRoute
-  '/_authenticated/assistant': typeof AuthenticatedAssistantRoute
-  '/_authenticated/checklist': typeof AuthenticatedChecklistRoute
-  '/_authenticated/compare': typeof AuthenticatedCompareRoute
-  '/_authenticated/destination': typeof AuthenticatedDestinationRoute
-  '/_authenticated/exposure': typeof AuthenticatedExposureRoute
-  '/_authenticated/home': typeof AuthenticatedHomeRoute
-  '/_authenticated/hydration': typeof AuthenticatedHydrationRoute
-  '/_authenticated/insights': typeof AuthenticatedInsightsRoute
-  '/_authenticated/more': typeof AuthenticatedMoreRoute
-  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/settings': typeof SettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/auth'
-    | '/reset-password'
     | '/about'
     | '/assistant'
+    | '/auth'
     | '/checklist'
     | '/compare'
     | '/destination'
@@ -167,14 +159,14 @@ export interface FileRouteTypes {
     | '/hydration'
     | '/insights'
     | '/more'
+    | '/reset-password'
     | '/settings'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/auth'
-    | '/reset-password'
     | '/about'
     | '/assistant'
+    | '/auth'
     | '/checklist'
     | '/compare'
     | '/destination'
@@ -183,31 +175,41 @@ export interface FileRouteTypes {
     | '/hydration'
     | '/insights'
     | '/more'
+    | '/reset-password'
     | '/settings'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
+    | '/about'
+    | '/assistant'
     | '/auth'
+    | '/checklist'
+    | '/compare'
+    | '/destination'
+    | '/exposure'
+    | '/home'
+    | '/hydration'
+    | '/insights'
+    | '/more'
     | '/reset-password'
-    | '/_authenticated/about'
-    | '/_authenticated/assistant'
-    | '/_authenticated/checklist'
-    | '/_authenticated/compare'
-    | '/_authenticated/destination'
-    | '/_authenticated/exposure'
-    | '/_authenticated/home'
-    | '/_authenticated/hydration'
-    | '/_authenticated/insights'
-    | '/_authenticated/more'
-    | '/_authenticated/settings'
+    | '/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  AssistantRoute: typeof AssistantRoute
   AuthRoute: typeof AuthRoute
+  ChecklistRoute: typeof ChecklistRoute
+  CompareRoute: typeof CompareRoute
+  DestinationRoute: typeof DestinationRoute
+  ExposureRoute: typeof ExposureRoute
+  HomeRoute: typeof HomeRoute
+  HydrationRoute: typeof HydrationRoute
+  InsightsRoute: typeof InsightsRoute
+  MoreRoute: typeof MoreRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SettingsRoute: typeof SettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -219,11 +221,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -233,6 +242,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checklist': {
+      id: '/checklist'
+      path: '/checklist'
+      fullPath: '/checklist'
+      preLoaderRoute: typeof ChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destination': {
+      id: '/destination'
+      path: '/destination'
+      fullPath: '/destination'
+      preLoaderRoute: typeof DestinationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exposure': {
+      id: '/exposure'
+      path: '/exposure'
+      fullPath: '/exposure'
+      preLoaderRoute: typeof ExposureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hydration': {
+      id: '/hydration'
+      path: '/hydration'
+      fullPath: '/hydration'
+      preLoaderRoute: typeof HydrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/more': {
+      id: '/more'
+      path: '/more'
+      fullPath: '/more'
+      preLoaderRoute: typeof MoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -240,122 +305,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/about': {
-      id: '/_authenticated/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AuthenticatedAboutRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/assistant': {
-      id: '/_authenticated/assistant'
-      path: '/assistant'
-      fullPath: '/assistant'
-      preLoaderRoute: typeof AuthenticatedAssistantRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/checklist': {
-      id: '/_authenticated/checklist'
-      path: '/checklist'
-      fullPath: '/checklist'
-      preLoaderRoute: typeof AuthenticatedChecklistRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/compare': {
-      id: '/_authenticated/compare'
-      path: '/compare'
-      fullPath: '/compare'
-      preLoaderRoute: typeof AuthenticatedCompareRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/destination': {
-      id: '/_authenticated/destination'
-      path: '/destination'
-      fullPath: '/destination'
-      preLoaderRoute: typeof AuthenticatedDestinationRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/exposure': {
-      id: '/_authenticated/exposure'
-      path: '/exposure'
-      fullPath: '/exposure'
-      preLoaderRoute: typeof AuthenticatedExposureRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/home': {
-      id: '/_authenticated/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof AuthenticatedHomeRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/hydration': {
-      id: '/_authenticated/hydration'
-      path: '/hydration'
-      fullPath: '/hydration'
-      preLoaderRoute: typeof AuthenticatedHydrationRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/insights': {
-      id: '/_authenticated/insights'
-      path: '/insights'
-      fullPath: '/insights'
-      preLoaderRoute: typeof AuthenticatedInsightsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/more': {
-      id: '/_authenticated/more'
-      path: '/more'
-      fullPath: '/more'
-      preLoaderRoute: typeof AuthenticatedMoreRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
+    '/settings': {
+      id: '/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedAboutRoute: typeof AuthenticatedAboutRoute
-  AuthenticatedAssistantRoute: typeof AuthenticatedAssistantRoute
-  AuthenticatedChecklistRoute: typeof AuthenticatedChecklistRoute
-  AuthenticatedCompareRoute: typeof AuthenticatedCompareRoute
-  AuthenticatedDestinationRoute: typeof AuthenticatedDestinationRoute
-  AuthenticatedExposureRoute: typeof AuthenticatedExposureRoute
-  AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
-  AuthenticatedHydrationRoute: typeof AuthenticatedHydrationRoute
-  AuthenticatedInsightsRoute: typeof AuthenticatedInsightsRoute
-  AuthenticatedMoreRoute: typeof AuthenticatedMoreRoute
-  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedAboutRoute: AuthenticatedAboutRoute,
-  AuthenticatedAssistantRoute: AuthenticatedAssistantRoute,
-  AuthenticatedChecklistRoute: AuthenticatedChecklistRoute,
-  AuthenticatedCompareRoute: AuthenticatedCompareRoute,
-  AuthenticatedDestinationRoute: AuthenticatedDestinationRoute,
-  AuthenticatedExposureRoute: AuthenticatedExposureRoute,
-  AuthenticatedHomeRoute: AuthenticatedHomeRoute,
-  AuthenticatedHydrationRoute: AuthenticatedHydrationRoute,
-  AuthenticatedInsightsRoute: AuthenticatedInsightsRoute,
-  AuthenticatedMoreRoute: AuthenticatedMoreRoute,
-  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
+  AssistantRoute: AssistantRoute,
   AuthRoute: AuthRoute,
+  ChecklistRoute: ChecklistRoute,
+  CompareRoute: CompareRoute,
+  DestinationRoute: DestinationRoute,
+  ExposureRoute: ExposureRoute,
+  HomeRoute: HomeRoute,
+  HydrationRoute: HydrationRoute,
+  InsightsRoute: InsightsRoute,
+  MoreRoute: MoreRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SettingsRoute: SettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
