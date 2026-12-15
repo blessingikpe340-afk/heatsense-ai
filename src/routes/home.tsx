@@ -34,8 +34,8 @@ function Home() {
   const w = useQuery({ ...weatherQuery(checkedPlace?.latitude ?? place.latitude, checkedPlace?.longitude ?? place.longitude), enabled: checkedPlace !== null });
   const risk = w.data ? assessRisk({ ...w.data.current, uv: forecastHour(w.data.hourly, w.data.current.time)?.uv ?? null }, t) : null;
 
+  const openLocationCheck = () => { setShowHeat(true); setCheckedPlace(null); setLocationError(""); };
   const checkMyHeat = async () => {
-    setShowHeat(true);
     setCheckedPlace(null);
     setLocationError("");
     setLocating(true);
@@ -60,7 +60,7 @@ function Home() {
       </section>
 
       <section className="space-y-3" aria-label="HeatSense actions">
-        <button onClick={checkMyHeat} disabled={locating} className="flex min-h-20 w-full items-center gap-4 rounded-2xl bg-primary px-5 py-4 text-left text-primary-foreground shadow-card transition-opacity hover:opacity-95 disabled:opacity-70">
+        <button onClick={openLocationCheck} disabled={locating} className="flex min-h-20 w-full items-center gap-4 rounded-2xl bg-primary px-5 py-4 text-left text-primary-foreground shadow-card transition-opacity hover:opacity-95 disabled:opacity-70">
           <LocateFixed className="h-7 w-7 shrink-0" aria-hidden />
           <span className="min-w-0 flex-1">
             <span className="block text-lg font-bold">{locating ? "Finding your location…" : "Check heat where I am"}</span>
@@ -94,10 +94,14 @@ function Home() {
             <h2 className="text-2xl font-bold">Heat near you</h2>
             <p className="mt-1 text-base text-muted-foreground">{checkedPlace?.name ?? "Share your location or search for a place"}</p>
           </div>
+          {!locating && !checkedPlace && <div className="rounded-2xl border border-border bg-card p-4">
+            <p className="text-base leading-relaxed">HeatSense AI uses your device location to check the heat conditions around you. Your permission is required to continue.</p>
+            <button onClick={checkMyHeat} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground"><LocateFixed className="h-5 w-5" aria-hidden />Use my location</button>
+          </div>}
           {locating && <LoadingBlock label="Finding your location… Please allow location access when asked." />}
           {locationError && <div role="alert" className="rounded-2xl border border-border bg-muted p-4 text-base leading-relaxed">{locationError}</div>}
           {!locating && !checkedPlace && <div className="space-y-3">
-            <p className="text-base text-muted-foreground">You can still check the heat by typing your town or a nearby place.</p>
+            <p className="text-base text-muted-foreground">Prefer not to share your location? Type your town or a nearby place instead.</p>
             <PlaceSearch label="Your town or nearby place" placeholder="For example, Calabar" onPick={(selected) => { const manual: SavedPlace = { ...selected, source: "search" }; setPlace(manual); setCheckedPlace(manual); setLocationError(""); }} />
           </div>}
           {checkedPlace && w.isPending && <LoadingBlock label="Getting the latest weather…" />}

@@ -69,6 +69,7 @@ function DestinationResult({ place, arrival, setArrival }: { place: Place; arriv
   return (
     <section className="space-y-4" aria-live="polite">
       <div>
+        <p className="text-sm font-semibold text-primary">Destination weather (not your current location)</p>
         <h2 className="text-2xl font-bold">{place.name}</h2>
         {place.detail && <p className="mt-1 text-base text-muted-foreground">{place.detail}</p>}
       </div>
