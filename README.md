@@ -83,7 +83,60 @@ Location search uses OpenStreetMap Nominatim and Open-Meteo Geocoding services.
 
 The application also uses browser-based geolocation to help users check conditions around their current location.
 
-## 8. Tools, Technologies and AI Disclosure
+## 8. Installation and Setup
+
+Follow these steps to run HeatSense AI locally.
+
+### Prerequisites
+
+- Git
+- Bun (JavaScript runtime and package manager)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/blessingikpe340-afk/heatsense-ai.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd heatsense-ai
+```
+
+### 3. Install Dependencies
+
+```bash
+bun install
+```
+
+### 4. Start the Development Server
+
+```bash
+bun run dev
+```
+
+The application will be available at the local development address displayed in your terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+### 5. Build for Production
+
+To create a production build, run:
+
+```bash
+bun run build
+```
+
+To preview the production build locally, run:
+
+```bash
+bun run preview
+```
+
+## 9. Tools, Technologies and AI Disclosure
 
 ### AI-Assisted Development Tools
 - **Lovable:** AI-assisted application development, interface generation and code development.
@@ -104,7 +157,7 @@ However, the project concept, problem identification, feature selection and over
 
 The Heat-Safety Assistant currently uses prepared question-and-answer materials and matching logic to provide responses to users. It does not currently rely on a live large language model (LLM) to generate answers.
 
-## 9. Hackathon Sprint Contributions
+## 10. Hackathon Sprint Contributions
 
 Sprint period: December 14-15, 2026
 
@@ -121,7 +174,7 @@ The following improvements were made to the existing prototype during the offici
 
 These contributions represent improvements to an existing prototype rather than the creation of every feature from scratch.
 
-## 10. Limitations
+## 11. Limitations
 
 - Weather information represents estimates for selected geographic locations and may not reflect exact street-level conditions.
 - Heat-risk categories are screening indicators and are not medical diagnoses or official heat-health warnings.
@@ -129,7 +182,7 @@ These contributions represent improvements to an existing prototype rather than 
 - The outdoor exposure timer does not automatically detect sunlight exposure or shade.
 - The Heat-Safety Assistant provides prepared responses and is not a substitute for professional medical advice.
 
-## 11. Future Improvements
+## 12. Future Improvements
 
 Potential future improvements include:
 
@@ -139,13 +192,13 @@ Potential future improvements include:
 - Expanded environmental data integration.
 - More advanced AI-powered health education support.
 
-## 12. Live Application
+## 13. Live Application
 
 **Try HeatSense AI:**
 
 https://heatwise-travel-compass.lovable.app
 
-## 13. Team Members
+## 14. Team Members
 
 Ikpe, Blessing Okon
 
